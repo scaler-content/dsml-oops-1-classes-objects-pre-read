@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OOPs 1: Classes and Objects | Pre-read</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:#f7f8fc;color:#1e2a3a;min-height:100vh;position:relative;overflow-x:hidden}
+#math-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sym{position:absolute;font-family:'JetBrains Mono',Consolas,monospace;color:#8a2450;animation:rise linear infinite;white-space:nowrap;user-select:none}
+@keyframes rise{0%{transform:translateY(105vh) rotate(0);opacity:0}5%{opacity:1}95%{opacity:1}100%{transform:translateY(-12vh) rotate(22deg);opacity:0}}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(138,36,80,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(138,36,80,.045) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+.container{max-width:880px;margin:0 auto;padding:48px 28px 72px;position:relative;z-index:1}
+.header{background:linear-gradient(135deg,#3d0b23 0%,#8a2450 55%,#b03a6a 100%);border-radius:18px;padding:44px 52px;margin-bottom:36px;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.18)}
+.header::before{content:'{ }';position:absolute;right:-6px;top:-18px;font-size:150px;font-family:'JetBrains Mono',Consolas,monospace;color:rgba(255,255,255,.06);line-height:1;pointer-events:none}
+.header::after{content:'class  •  self  •  __init__  •  object  •  instance';position:absolute;bottom:14px;left:28px;font-size:22px;color:rgba(255,255,255,.08);letter-spacing:12px;font-family:'JetBrains Mono',Consolas,monospace;pointer-events:none;white-space:nowrap}
+.badge{display:inline-block;background:rgba(255,255,255,.13);color:#f6c9dc;font-size:11px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:18px}
+.header h1{color:#fff;font-size:30px;font-weight:700;line-height:1.25;margin-bottom:10px}
+.header .sub{color:#f6c9dc;font-size:14.5px;opacity:.85}
+.section{background:#fff;border-radius:14px;padding:36px 40px;margin-bottom:24px;box-shadow:0 2px 14px rgba(0,0,0,.06);border-left:5px solid #b03a6a;position:relative;overflow:hidden}
+.section::after{content:attr(data-sym);position:absolute;right:22px;bottom:6px;font-size:64px;font-family:'JetBrains Mono',Consolas,monospace;color:#b03a6a;opacity:.07;pointer-events:none;line-height:1}
+h2{color:#3d0b23;font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:#fbe9f0;color:#8a2450;font-size:13px;font-weight:700;border-radius:8px;flex-shrink:0}
+.intro{color:#5f7380;font-style:italic;font-size:13.5px;line-height:1.65;margin:14px 0 20px;padding-left:14px;border-left:3px solid #ecb6cb}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead tr{background:#fbe9f0}
+th{padding:11px 16px;text-align:left;font-weight:600;color:#3d0b23;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+tbody tr{border-bottom:1px solid #eef0f5}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:#fafbfd}
+td{padding:14px 16px;vertical-align:top;line-height:1.65;color:#2a3a4a}
+td.topic{font-weight:600;color:#8a2450;width:210px}
+ul.uses{list-style:none}
+ul.uses li{padding:13px 0 13px 20px;border-bottom:1px solid #eef0f5;font-size:13.5px;line-height:1.65;position:relative;color:#2a3a4a}
+ul.uses li:last-child{border-bottom:none}
+ul.uses li::before{content:'\25B8';position:absolute;left:0;top:14px;color:#b03a6a;font-size:11px}
+ul.uses li strong{color:#3d0b23}
+.setup{display:flex;flex-direction:column;gap:12px}
+.card{background:#fdf4f8;border:1px solid #ecb6cb;border-radius:10px;padding:16px 20px}
+.card h3{font-size:14px;font-weight:600;color:#8a2450;margin-bottom:6px}
+.card p{font-size:13px;color:#4f6470;line-height:1.65}
+pre{background:#1e2533;color:#e6edf3;font-family:'JetBrains Mono',Consolas,monospace;font-size:12px;line-height:1.6;padding:14px 16px;border-radius:8px;margin-top:10px;overflow-x:auto}
+code{background:#fbe9f0;color:#8a2450;font-family:'JetBrains Mono',Consolas,monospace;font-size:12px;padding:1px 6px;border-radius:5px;white-space:nowrap}
+.card a{color:#8a2450;font-weight:600}
+.footer{text-align:center;color:#90a4ae;font-size:12px;margin-top:44px;letter-spacing:.3px}
+@media (max-width:640px){.header{padding:32px 26px}.header h1{font-size:23px}.section{padding:26px 20px}td.topic{width:auto}td,th{padding:10px}}
+@media (prefers-reduced-motion:reduce){.sym{animation:none;display:none}}
+</style></head><body>
+<div id="math-bg" aria-hidden="true"></div>
+<div class="container">
+<header class="header"><div class="badge">Pre-read · Advanced Analytics with Python</div>
+<h1>OOPs 1<br>Classes and Objects</h1><div class="sub">Read this before class. It takes about 10 minutes.</div></header>
+<section class="section" data-sym="class"><h2><span class="num">1</span>What's Happening in This Lecture</h2>
+<p class="intro">Here's a sneak peek at everything we cover today, and why each one is worth showing up for. It's a build-along class: we write one <code>Student</code> class from an empty line to a fully working blueprint, and every new idea is one more line added to it.</p>
+<table><thead><tr><th>Topic</th><th>What It Covers</th></tr></thead><tbody><tr><td class="topic">The ScalerX Hook</td><td>You've just been hired as the first data team at ScalerX, an ed-tech company that wants to track every learner, their batch and their PSP score. The obvious first attempt, three loose variables per student, falls apart at 4,000 learners. We'll see exactly where it breaks and why a better structure is needed.</td></tr><tr><td class="topic">What is OOP?</td><td>Object-Oriented Programming organises code around <em>objects</em>: units that bundle data (what a thing knows) with behaviour (what it can do). You'll learn the two words the whole topic rests on, <strong>class</strong> (the blueprint) and <strong>object</strong> (a real thing built from it), and when an analyst should reach for a class rather than a dict or a DataFrame.</td></tr><tr><td class="topic">Creating a Class</td><td>Your first class, written with the <code>class</code> keyword, then given attributes and turned into an object with <code>s = Student()</code>. You'll use the dot (<code>s.name</code>) to reach inside it, and spot the limitation that leads straight into the next topic.</td></tr><tr><td class="topic"><code>__init__</code> &amp; <code>self</code></td><td>The heart of the lecture. <code>__init__</code> is the method Python runs automatically every time an object is built, and <code>self</code> is how it knows <em>which</em> object it is filling in. We go slowly here, use an analogy, and watch it happen step by step in the Class Blueprint Visualizer.</td></tr><tr><td class="topic">Instance Methods</td><td>Giving objects behaviour: <code>generate_report_card()</code>, <code>is_eligible_for_certificate()</code> and <code>update_psp_score()</code>. You'll see why the same method call gives different answers for different students, and how this is the same pattern as <code>model.fit(X, y)</code> in scikit-learn.</td></tr><tr><td class="topic">Instance vs Class Variables</td><td>Some data belongs to one student (their score); some is shared by every student (the institute name, the pass cutoff). You'll learn where each one lives, what happens when the shared value changes, and a shared-list trap that shows up regularly in Python interviews.</td></tr><tr><td class="topic">Instantiation, Up Close</td><td>What actually happens, in order, when you write <code>rahul = Student("Rahul", "DS-Nov", 85)</code>. You'll inspect a real object with <code>vars()</code> and <code>type()</code>, and connect it to the line you've written many times: <code>df = pd.DataFrame(data)</code>.</td></tr><tr><td class="topic">Everything in Python is an Object</td><td>The twist that ties the course together: <code>5</code>, <code>"hello"</code>, lists and DataFrames are all objects built from classes. When you called <code>"hello".upper()</code> in your first week, you were already doing OOP. After today you'll be able to see it and write your own.</td></tr></tbody></table></section>
+<section class="section" data-sym="obj"><h2><span class="num">2</span>Real-World Use Cases</h2>
+<ul class="uses" style="margin-top:14px"><li><strong>The ScalerX Hook</strong>: An analyst tracks campaign data in a growing pile of variables called <code>camp1_spend</code>, <code>camp1_clicks</code>, <code>camp2_spend</code> and so on. When a new metric is added to every campaign, they have to edit forty lines. With one <code>Campaign</code> class it's a one-line change.</li><li><strong>What is OOP?</strong>: Every time you write <code>df.groupby(...)</code>, you're calling behaviour on an object. Knowing that <code>DataFrame</code> is a class helps you read pandas documentation the way it's written: as attributes and methods.</li><li><strong>Creating a Class</strong>: A data team defines a <code>Transaction</code> class with fixed fields, so everyone on the team knows exactly what a transaction record contains and nobody has to ask which spreadsheet column it was.</li><li><strong><code>__init__</code> &amp; <code>self</code></strong>: A pipeline config object is built once with <code>Config(source="s3", date="2026-12-01")</code> and passed to every step, so each run carries its own settings instead of relying on global variables.</li><li><strong>Instance Methods</strong>: A <code>CustomerAccount</code> object exposes <code>is_churn_risk()</code>, so the business rule lives in one place and every report calls the same method instead of re-implementing the logic.</li><li><strong>Instance vs Class Variables</strong>: Leadership raises the certificate cutoff from 80 to 90. With the cutoff stored as one shared class variable, a single line changes it for all 4,000 students, and the analyst can immediately report how many certificates would be lost.</li><li><strong>Instantiation, Up Close</strong>: An analyst turns a list of custom objects into a DataFrame with <code>pd.DataFrame([vars(s) for s in students])</code>, moving from object-style code to table-style analysis in one line.</li><li><strong>Everything is an Object</strong>: When a library returns something unfamiliar, an analyst runs <code>type(result)</code> and <code>dir(result)</code> to see what class it is and which methods it offers, instead of guessing.</li></ul></section>
+<section class="section" data-sym="→"><h2><span class="num">3</span>Prerequisites from the Previous Class</h2>
+<p class="intro">OOPs opens a new block of the module, so the prerequisites come from the <strong>Python module</strong> rather than the previous lecture. Make sure these are fresh, because the <code>Student</code> class is built from them.</p>
+<table><thead><tr><th>Topic</th><th>What to Recall</th></tr></thead><tbody><tr><td class="topic">Variables &amp; data types</td><td>Strings, integers and floats, and checking a value's type with <code>type()</code>. The class starts by replacing loose variables like <code>student1_name</code>, and <code>type()</code> comes back in the last topic.</td></tr><tr><td class="topic">Functions: <code>def</code>, parameters, <code>return</code></td><td>How arguments map to parameters by position, and the difference between returning and printing. An instance method is simply a function written inside a class, so this is the most important prerequisite.</td></tr><tr><td class="topic"><code>if</code>/<code>else</code> &amp; comparisons</td><td>Expressions like <code>score &gt;= 80</code> that evaluate to <code>True</code>/<code>False</code>. The eligibility method is built on exactly this.</td></tr><tr><td class="topic">f-strings &amp; string methods</td><td><code>f"Report for {name}"</code> and calls like <code>"hello".upper()</code>. The report card uses f-strings, and string methods return in the final topic as your first example of an instance method.</td></tr><tr><td class="topic">Lists &amp; dictionaries</td><td>Mutating a list with <code>.append()</code>, and key-value lookups in a dict. <code>vars()</code> shows an object's data as a dict, and a shared-list example depends on knowing that lists can be changed in place.</td></tr><tr><td class="topic">Pandas basics</td><td>Creating a DataFrame and calling <code>.head()</code>, <code>.shape</code> and <code>.groupby()</code>. Every pandas example in class is used to explain what's happening underneath code you already write.</td></tr></tbody></table></section>
+<section class="section" data-sym="( )"><h2><span class="num">4</span>Environment Setup</h2>
+<div class="setup"><div class="card"><h3>🛠 Tool: Google Colab (or local Jupyter)</h3><p>No installs and no dataset. Everything in this lecture is plain Python, written live in an empty notebook. Open a fresh Colab notebook before class so you can type along.</p></div><div class="card"><h3>✅ Quick warm-up (optional, 2 minutes)</h3><p>Run this cell before class. If the outputs make sense to you, you're ready:</p><pre>def report(name, score):
+    return f"{name}: {'eligible' if score &gt;= 80 else 'not yet'}"
+
+print(report("Rahul", 85))
+print(type("hello"), type([1, 2]), type(5))</pre></div></div></section>
+<div class="footer">Advanced Analytics with Python · Scaler DSML</div>
+</div>
+<script>
+(function(){var S=["class", "self", "__init__", "self.name", "Student()", "obj", "instance", ".", "( )", "{ }", "vars()", "type()", "def", "return", "blueprint", "rahul", "priya", "psp_score", ">= 80", "<class 'int'>", "<class 'str'>", "df", "DataFrame()", ".fit()", "pass", "institute", "self.batch", "\"Rahul\"", "85", "72", "→", "::", "dunder", "method"];var bg=document.getElementById('math-bg');
+for(var i=0;i<40;i++){var e=document.createElement('span');e.className='sym';e.textContent=S[Math.floor(Math.random()*S.length)];
+e.style.cssText='left:'+(Math.random()*100)+'%;font-size:'+(13+Math.random()*28)+'px;opacity:'+(0.035+Math.random()*0.055).toFixed(3)+';animation-duration:'+(22+Math.random()*45)+'s;animation-delay:'+(-Math.random()*65)+'s';bg.appendChild(e);}})();
+</script></body></html>
